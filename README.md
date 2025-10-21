@@ -121,35 +121,3 @@ Validation:
 Uses a JSON file for storage (data/bookings.json). Good for development and testing.
 
 For production you'd want a real database like PostgreSQL or MySQL. The storage layer is in `lib/bookings-storage.ts` so it's easy to swap out.
-
-## Production Considerations
-
-Things to add for production:
-- Replace JSON storage with a database
-- Add authentication
-- Prevent double-booking same yacht
-- Add error tracking (Sentry, etc.)
-- Implement logging
-- Write tests
-- Use environment variables
-- Rate limiting
-
-## Architecture Note
-
-Built with Next.js as requested. The test mentioned separating frontend and backend for bonus points, but Next.js gives us some advantages:
-- Single deployment
-- Built-in API routes
-- Easy type sharing between client and server
-- Better performance
-
-The code keeps things separated though:
-- API logic in app/api/
-- UI components separate
-- Data layer abstracted in lib/
-- Types in types/
-
-So if needed, could extract the API into a separate service later.
-
-## Questions?
-
-If you have questions, reach out to ondrej.h@day8.com
